@@ -1,0 +1,215 @@
+# Sri Lankan ERP System - File-by-File Coding Sequence
+
+## EXACT ORDER TO CODE FILES (1-150+)
+
+### STEP 1-10: Foundation Setup
+1. `README.md` - Project description and setup instructions
+2. `.gitignore` - Git ignore rules
+3. `composer.json` - PHP dependencies (if using)
+4. `.htaccess` - URL rewriting rules for public directory
+5. `config/constants.php` - System-wide constants
+6. `config/config.php` - General configuration settings
+7. `config/database.php` - Database connection configuration
+8. `config/session.php` - Session management configuration
+9. `includes/functions.php` - General utility functions
+10. `includes/helpers.php` - View and template helper functions
+
+### STEP 11-20: Database Foundation
+11. `database/migrations/001_create_users_table.sql` - Users table structure
+12. `database/migrations/002_create_products_table.sql` - Products table structure
+13. `database/migrations/003_create_inventory_table.sql` - Inventory tracking table
+14. `database/migrations/004_create_customers_table.sql` - Customer information table
+15. `database/migrations/005_create_suppliers_table.sql` - Supplier information table
+16. `database/migrations/006_create_sales_orders_table.sql` - Sales orders table
+17. `database/migrations/007_create_invoices_table.sql` - Invoicing table
+18. `database/migrations/008_create_payments_table.sql` - Payment tracking table
+19. `database/migrations/009_create_purchase_orders_table.sql` - Purchase orders table
+20. `database/migrations/010_create_audit_logs_table.sql` - System audit trail
+
+### STEP 21-30: Core Framework Classes
+21. `core/Database.php` - Database connection and query handling
+22. `core/Model.php` - Base model class for database operations
+23. `core/Controller.php` - Base controller class
+24. `core/View.php` - View rendering and template engine
+25. `core/Router.php` - URL routing and request handling
+26. `core/Validator.php` - Input validation class
+27. `core/Auth.php` - Authentication and authorization
+28. `core/Language.php` - Multi-language support system
+29. `includes/permissions.php` - User role and permission functions
+30. `includes/tax_calculations.php` - Sri Lankan tax calculation functions
+
+### STEP 31-40: Authentication System
+31. `models/User.php` - User model for database operations
+32. `controllers/AuthController.php` - Authentication logic and handlers
+33. `views/layouts/header.php` - Common HTML header template
+34. `views/layouts/footer.php` - Common HTML footer template
+35. `views/layouts/sidebar.php` - Navigation sidebar template
+36. `views/layouts/main.php` - Main layout wrapper template
+37. `views/auth/login.php` - Login form view
+38. `views/auth/register.php` - User registration form
+39. `views/auth/forgot_password.php` - Password reset form
+40. `public/index.php` - Main application entry point and router
+
+### STEP 41-50: Basic Styling and JavaScript
+41. `public/css/bootstrap.min.css` - Download and place Bootstrap CSS
+42. `public/css/style.css` - Main custom stylesheet
+43. `public/css/dashboard.css` - Dashboard-specific styles
+44. `public/css/forms.css` - Form styling
+45. `public/css/responsive.css` - Mobile responsive styles
+46. `public/js/jquery-3.6.0.min.js` - Download and place jQuery
+47. `public/js/bootstrap.min.js` - Download and place Bootstrap JS
+48. `public/js/main.js` - Main JavaScript functionality
+49. `public/js/forms.js` - Form validation and handling
+50. `install.php` - System installation script
+
+### STEP 51-60: Dashboard Module
+51. `controllers/DashboardController.php` - Dashboard logic and data aggregation
+52. `views/dashboard/index.php` - Main dashboard view
+53. `public/js/dashboard.js` - Dashboard-specific JavaScript
+54. `database/seeds/users_seeder.sql` - Default user accounts
+55. `database/seeds/settings_seeder.sql` - System default settings
+56. `database/migrations/011_create_system_settings_table.sql` - Settings table
+57. `languages/en/common.php` - English common translations
+58. `languages/en/dashboard.php` - English dashboard translations
+59. `languages/si/common.php` - Sinhala common translations
+60. `languages/si/dashboard.php` - Sinhala dashboard translations
+
+### STEP 61-75: Inventory Management Module
+61. `models/Product.php` - Product model and database operations
+62. `models/Inventory.php` - Inventory tracking model
+63. `controllers/InventoryController.php` - Inventory management logic
+64. `views/inventory/index.php` - Inventory listing view
+65. `views/inventory/add_product.php` - Add new product form
+66. `views/inventory/edit_product.php` - Edit product details form
+67. `views/inventory/stock_management.php` - Stock level management
+68. `views/inventory/low_stock_alerts.php` - Low stock alerts view
+69. `public/js/inventory.js` - Inventory module JavaScript
+70. `languages/en/inventory.php` - English inventory translations
+71. `languages/si/inventory.php` - Sinhala inventory translations
+72. `languages/ta/common.php` - Tamil common translations
+73. `languages/ta/inventory.php` - Tamil inventory translations
+74. `languages/ta/dashboard.php` - Tamil dashboard translations
+75. `database/seeds/products_seeder.sql` - Sample product data
+
+### STEP 76-95: Sales Management Module
+76. `models/Customer.php` - Customer model and operations
+77. `models/SalesOrder.php` - Sales order model
+78. `models/Invoice.php` - Invoice generation and management
+79. `controllers/SalesController.php` - Sales process logic
+80. `views/sales/index.php` - Sales dashboard view
+81. `views/sales/create_order.php` - New order creation form
+82. `views/sales/view_order.php` - Order details view
+83. `views/sales/edit_order.php` - Order modification form
+84. `views/sales/order_history.php` - Order history listing
+85. `public/js/sales.js` - Sales module JavaScript
+86. `languages/en/sales.php` - English sales translations
+87. `languages/si/sales.php` - Sinhala sales translations
+88. `languages/ta/sales.php` - Tamil sales translations
+89. `controllers/CrmController.php` - Customer relationship management
+90. `views/crm/customers.php` - Customer listing view
+91. `views/crm/add_customer.php` - Add customer form
+92. `views/crm/customer_profile.php` - Customer profile view
+93. `views/crm/support_tickets.php` - Support ticket system
+94. `languages/en/crm.php` - English CRM translations
+95. `languages/si/crm.php` - Sinhala CRM translations
+
+### STEP 96-115: Accounting & Finance Module
+96. `models/Payment.php` - Payment processing model
+97. `controllers/AccountingController.php` - Accounting system logic
+98. `views/accounting/index.php` - Accounting dashboard
+99. `views/accounting/invoices.php` - Invoice management view
+100. `views/accounting/payments.php` - Payment tracking view
+101. `views/accounting/tax_reports.php` - Sri Lankan tax reports
+102. `views/accounting/financial_reports.php` - Financial statements
+103. `languages/en/accounting.php` - English accounting translations
+104. `languages/si/accounting.php` - Sinhala accounting translations
+105. `languages/ta/accounting.php` - Tamil accounting translations
+106. `languages/ta/crm.php` - Tamil CRM translations
+107. `models/Supplier.php` - Supplier management model
+108. `models/PurchaseOrder.php` - Purchase order model
+109. `controllers/ProcurementController.php` - Procurement logic
+110. `views/procurement/suppliers.php` - Supplier listing
+111. `views/procurement/purchase_orders.php` - Purchase order management
+112. `views/procurement/add_supplier.php` - Add supplier form
+113. `views/procurement/receive_goods.php` - Goods receipt form
+114. `languages/en/procurement.php` - English procurement translations
+115. `languages/si/procurement.php` - Sinhala procurement translations
+
+### STEP 116-130: Reports & User Management
+116. `models/Report.php` - Report generation model
+117. `controllers/ReportController.php` - Reports and analytics logic
+118. `views/reports/sales_reports.php` - Sales analytics view
+119. `views/reports/inventory_reports.php` - Inventory analytics
+120. `views/reports/financial_reports.php` - Financial analytics
+121. `views/reports/analytics.php` - Business intelligence dashboard
+122. `public/js/reports.js` - Reports module JavaScript
+123. `controllers/UserController.php` - User management logic
+124. `views/users/profile.php` - User profile management
+125. `views/users/settings.php` - User settings page
+126. `views/users/manage_users.php` - Admin user management
+127. `languages/en/reports.php` - English reports translations
+128. `languages/si/reports.php` - Sinhala reports translations
+129. `languages/ta/reports.php` - Tamil reports translations
+130. `languages/ta/procurement.php` - Tamil procurement translations
+
+### STEP 131-145: Sri Lankan Integrations
+131. `integrations/payment_gateways/PayHere.php` - PayHere payment integration
+132. `integrations/payment_gateways/DialogEzCash.php` - Dialog eZ Cash integration
+133. `integrations/payment_gateways/FriMi.php` - FriMi payment integration
+134. `integrations/banks/ComBank.php` - Commercial Bank integration
+135. `integrations/banks/PeoplesBank.php` - People's Bank integration
+136. `integrations/banks/BOC.php` - Bank of Ceylon integration
+137. `integrations/ecommerce/Takas.php` - Takas.lk platform integration
+138. `integrations/ecommerce/Kapruka.php` - Kapruka platform integration
+139. `languages/en/errors.php` - English error messages
+140. `languages/si/errors.php` - Sinhala error messages
+141. `languages/ta/errors.php` - Tamil error messages
+142. `languages/en/users.php` - English user management translations
+143. `languages/si/users.php` - Sinhala user management translations
+144. `languages/ta/users.php` - Tamil user management translations
+145. `public/images/logo.png` - Company/system logo
+
+### STEP 146-155: API & Final Components
+146. `api/v1/auth.php` - Authentication API endpoints
+147. `api/v1/products.php` - Product management API
+148. `api/v1/orders.php` - Order management API
+149. `api/v1/customers.php` - Customer management API
+150. `api/v1/reports.php` - Reports API endpoints
+151. `docs/api_documentation.md` - API documentation
+152. `docs/user_manual.md` - User manual documentation
+153. `docs/installation_guide.md` - Installation instructions
+154. `tests/unit/UserTest.php` - Unit tests (optional)
+155. `tests/integration/AuthTest.php` - Integration tests (optional)
+
+## CRITICAL DEVELOPMENT NOTES:
+
+### Before Starting Any Code:
+1. Create the complete folder structure first
+2. Set up your development environment (Apache/Nginx + PHP + MySQL)
+3. Create the database: `sri_lanka_erp`
+
+### Testing Points (After Every 10 Files):
+- **After Step 10**: Test basic configuration loading
+- **After Step 20**: Test database connection and table creation
+- **After Step 30**: Test core framework classes
+- **After Step 40**: Test authentication system
+- **After Step 50**: Test basic dashboard functionality
+- **After Step 75**: Test inventory management
+- **After Step 95**: Test sales and CRM modules
+- **After Step 115**: Test accounting and procurement
+- **After Step 130**: Test reports and user management
+- **After Step 145**: Test Sri Lankan integrations
+- **After Step 155**: Final system testing
+
+### Database Migration Order:
+Run SQL files in exact numerical order (001, 002, 003, etc.) after creating each migration file.
+
+### Language File Strategy:
+Complete English translations first, then Sinhala, then Tamil for each module.
+
+### JavaScript Loading Order:
+1. jQuery first
+2. Bootstrap JS second
+3. Custom JS files last
+
+This sequence ensures that dependencies are properly handled and each component builds upon previously completed work.

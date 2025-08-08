@@ -1,0 +1,397 @@
+Sri Lankan ERP System - Complete
+System Overview
+1. Executive Summary
+The Sri Lankan ERP (Enterprise Resource Planning) system is a comprehensive web-based
+business management solution specifically designed for online business owners in Sri Lanka.
+The system integrates multiple business processes including inventory management, sales,
+accounting, customer relationship management, procurement, and reporting into a unified
+platform with full localization support for Sinhala, Tamil, and English languages.
+2. System Architecture
+2.1 Architecture Pattern
+● Pattern: Model-View-Controller (MVC)
+● Type: Monolithic Web Application
+● Deployment: Single-tier web application with database backend
+2.2 Technology Stack
+┌─────────────────────────────────────────────────────┐
+│ PRESENTATION LAYER │
+├─────────────────────────────────────────────────────┤
+│ Frontend: HTML5, CSS3, Bootstrap, JavaScript/jQuery │
+│ Responsive Design | Multi-language Support │
+└─────────────────────────────────────────────────────┘
+│
+┌─────────────────────────────────────────────────────┐
+│ APPLICATION LAYER │
+├─────────────────────────────────────────────────────┤
+│ Backend: PHP 7.4+ (MVC Framework) │
+│ Controllers | Models | Business Logic │
+│ Authentication | Authorization | Validation │
+└─────────────────────────────────────────────────────┘
+│
+┌─────────────────────────────────────────────────────┐
+│ DATA LAYER │
+├─────────────────────────────────────────────────────┤
+│ Database: MySQL 8.0+ │
+│ Transactions | Indexes | Stored Procedures │
+└─────────────────────────────────────────────────────┘
+3. Core Business Modules - Detailed Explanation
+3.1 User Management & Authentication Module
+Purpose: Secure access control and comprehensive user role management
+How It Works: The authentication system acts as the security gateway for the entire ERP
+system. When a user attempts to access the system, their credentials are verified against
+encrypted passwords stored in the database. The system implements role-based access control
+(RBAC) where each user is assigned specific roles that determine their permissions.
+Core Components:
+● Login System: Multi-factor authentication with password strength validation
+● Role Management: Hierarchical permission system (Admin → Manager → Staff →
+View-only)
+● Session Control: Automatic timeout and concurrent session monitoring
+● Password Security: Bcrypt encryption with salt, password reset via email
+● Audit Trail: Complete logging of user activities, login attempts, and permission changes
+Business Impact: Ensures data security and operational control by restricting access based on
+job responsibilities. Prevents unauthorized access to sensitive financial and customer data while
+maintaining productivity.
+Real-World Example: A sales representative can create and view orders but cannot access
+financial reports or modify product prices. Only the admin can create new users or change
+system settings.
+3.2 Dashboard & Analytics Module
+Purpose: Centralized command center providing real-time business intelligence
+How It Works: The dashboard aggregates data from all modules to present key performance
+indicators (KPIs) in an easily digestible format. It uses data visualization techniques like charts,
+graphs, and progress bars to show business trends and metrics.
+Core Components:
+● Real-Time Metrics: Live sales figures, inventory levels, cash flow status
+● Visual Analytics: Interactive charts showing trends, comparisons, and forecasts
+● Alert System: Automated notifications for critical events (low stock, overdue payments)
+● Quick Actions: One-click access to common tasks (create order, add product, generate
+report)
+● Customizable Widgets: Users can arrange dashboard elements based on their role and
+preferences
+Business Impact: Enables data-driven decision making by providing immediate visibility into
+business performance. Helps identify trends, opportunities, and potential problems before they
+become critical.
+Real-World Example: The dashboard shows today's sales are 15% higher than yesterday,
+inventory for "Product A" is running low (only 5 units left), and there are 3 pending customer
+payments totaling Rs. 45,000.
+3.3 Inventory Management System
+Purpose: Complete product lifecycle and stock control management
+How It Works: This module tracks every product from procurement to sale, maintaining
+real-time inventory levels across multiple locations. It automatically updates stock quantities
+when products are received, sold, or transferred between warehouses.
+Core Components:
+● Product Catalog: Hierarchical categorization with detailed product information (SKU,
+description, images, specifications)
+● Stock Tracking: Real-time quantity monitoring with location-specific inventory
+● Warehouse Management: Multi-location support with transfer capabilities
+● Reorder Management: Automatic alerts when stock reaches minimum levels
+● Barcode System: Generate and scan barcodes for efficient stock management
+● Inventory Valuation: FIFO, LIFO, and weighted average costing methods
+● Stock Adjustments: Handle damaged goods, theft, or count discrepancies
+Business Impact: Prevents stockouts and overstock situations, reducing carrying costs while
+ensuring product availability. Improves efficiency through automated reordering and accurate
+stock tracking.
+Real-World Example: When a customer orders 10 units of "Smartphone X", the system
+automatically checks availability (50 units in stock), reserves the quantity, updates available
+stock to 40 units, and triggers a reorder alert if this brings stock below the minimum level of 30
+units.
+3.4 Sales & Order Management Module
+Purpose: End-to-end sales process automation from inquiry to delivery
+How It Works: This module manages the complete sales cycle, from initial customer inquiry
+through order fulfillment and payment collection. It integrates with inventory to ensure availability
+and with accounting to handle invoicing and payments.
+Core Components:
+● Order Processing: Create, modify, and track orders through various stages (pending,
+confirmed, shipped, delivered)
+● Quote Management: Generate professional quotations that can be converted to orders
+● Customer Portal: Allow customers to view order status and history
+● Sales Pipeline: Track leads and opportunities through the sales funnel
+● Integration Hub: Connect with e-commerce platforms (Takas.lk, Kapruka) for automatic
+order import
+● Pricing Engine: Handle complex pricing rules, discounts, and promotions
+● Delivery Management: Track shipments and delivery schedules
+Business Impact: Streamlines the sales process, reduces order processing time, and improves
+customer satisfaction through better order tracking and faster fulfillment.
+Real-World Example: A customer places an order for Rs. 25,000 worth of electronics through
+the company's Takas.lk store. The order automatically imports into the ERP, checks inventory
+availability, generates an invoice with 18% VAT, processes the PayHere payment, and sends a
+confirmation SMS to the customer.
+3.5 Accounting & Financial Management Module
+Purpose: Complete financial control with Sri Lankan tax compliance
+How It Works: This module automates financial processes while ensuring compliance with Sri
+Lankan tax regulations. It tracks all financial transactions, generates invoices with proper tax
+calculations, and produces financial reports for business analysis and regulatory compliance.
+Core Components:
+● Invoice Generation: Professional invoices with Sri Lankan tax format (VAT, NBT, WHT)
+● Tax Calculations: Automated VAT (18%), NBT (2%), and withholding tax computations
+● Payment Processing: Record and track customer payments across multiple channels
+● Bank Integration: Automatic reconciliation with Sri Lankan banks (ComBank, People's
+Bank, BOC)
+● Financial Reports: P&L statements, balance sheets, cash flow reports, tax summaries
+● Accounts Management: Receivables and payables tracking with aging reports
+● Multi-Currency: Handle foreign transactions while maintaining LKR as primary currency
+Business Impact: Ensures tax compliance, improves cash flow management, and provides
+accurate financial reporting for business decision-making and regulatory requirements.
+Real-World Example: When an invoice for Rs. 100,000 is generated, the system automatically
+calculates VAT (Rs. 18,000) and NBT (Rs. 2,000), creating a total of Rs. 120,000. The payment
+is recorded when received via PayHere, updates the customer's account balance, and reflects
+in the daily sales report.
+3.6 Customer Relationship Management (CRM) Module
+Purpose: Comprehensive customer lifecycle and relationship management
+How It Works: The CRM module centralizes all customer interactions and data, providing a
+360-degree view of each customer relationship. It tracks communication history, manages
+support requests, and enables targeted marketing campaigns.
+Core Components:
+● Customer Database: Comprehensive profiles with contact information, purchase
+history, and preferences
+● Communication Tracking: Log and track all customer interactions (calls, emails,
+meetings, support requests)
+● Support Ticketing: Manage customer complaints and inquiries with priority levels and
+resolution tracking
+● Segmentation Engine: Group customers by demographics, purchase behavior, or other
+criteria
+● Opportunity Management: Track potential sales and follow-up schedules
+● Marketing Campaigns: Create and track email campaigns, promotions, and loyalty
+programs
+● Customer Analytics: Analyze customer lifetime value, satisfaction scores, and churn
+rates
+Business Impact: Improves customer retention, increases repeat sales, and enhances
+customer satisfaction through better service and personalized experiences.
+Real-World Example: The system shows that customer "ABC Trading" has purchased Rs.
+500,000 worth of products in the last 6 months, has one pending support ticket about a delivery
+issue, and is eligible for a 10% loyalty discount on their next purchase.
+3.7 Procurement & Supplier Management Module
+Purpose: Supply chain optimization and vendor relationship management
+How It Works: This module manages the entire procurement process from supplier selection to
+goods receipt. It automates purchase order generation based on inventory levels and manages
+supplier relationships through performance tracking.
+Core Components:
+● Supplier Database: Comprehensive supplier profiles with contact information, terms,
+and performance metrics
+● Purchase Order System: Automated PO generation with approval workflows
+● Vendor Performance: Track delivery times, quality scores, and pricing competitiveness
+● Goods Receipt: Record incoming shipments and update inventory automatically
+● Payment Scheduling: Manage supplier payment terms and schedules
+● Cost Analysis: Compare supplier prices and identify cost-saving opportunities
+● Contract Management: Track supplier agreements, renewals, and terms
+Business Impact: Optimizes procurement costs, ensures reliable supply chains, and improves
+supplier relationships through better communication and performance management.
+Real-World Example: When "Product A" stock falls to 20 units (below minimum of 50), the
+system automatically generates a purchase order for 200 units to the best-performing supplier,
+sends it for approval, and schedules payment for 30 days after delivery.
+3.8 Reporting & Business Intelligence Module
+Purpose: Data-driven insights and regulatory compliance reporting
+How It Works: This module transforms raw business data into actionable insights through
+comprehensive reports and analytics. It provides both standard reports for daily operations and
+custom reports for specific business needs.
+Core Components:
+● Standard Reports: Pre-built reports for sales, inventory, finances, and operations
+● Custom Report Builder: Drag-and-drop interface for creating specialized reports
+● Dashboard Analytics: Interactive charts and graphs for trend analysis
+● Scheduled Reporting: Automatic report generation and email delivery
+● Export Options: Multiple formats (PDF, Excel, CSV) for data portability
+● Regulatory Reports: IRD-compliant tax reports and audit trails
+● Performance Metrics: KPI tracking and benchmark comparisons
+Business Impact: Enables informed decision-making through comprehensive business
+intelligence, ensures regulatory compliance, and improves operational efficiency through
+performance monitoring.
+Real-World Example: The monthly sales report shows a 25% increase compared to last month,
+identifies the top 10 selling products, reveals that 60% of sales come from repeat customers,
+and highlights that the Colombo region generates the highest revenue.
+Module Integration & Data Flow
+How Modules Work Together:
+Customer Order → Sales Module → Inventory Check → Accounting Invoice →
+Payment Processing → CRM Update → Procurement Trigger (if low stock) →
+Dashboard Analytics Update → Report Generation
+Real Business Scenario:
+1. Customer places order through e-commerce site
+2. Sales Module receives and validates the order
+3. Inventory Module checks and reserves stock
+4. Accounting Module generates invoice with taxes
+5. Payment processed through PayHere integration
+6. CRM Module updates customer interaction history
+7. Procurement Module triggers reorder if stock is low
+8. Dashboard updates real-time metrics
+9. Reports Module includes transaction in daily summaries
+This integrated approach ensures that all business operations are connected and data flows
+seamlessly between modules, providing a complete picture of business performance.
+4. Sri Lankan Localization Features
+4.1 Multi-Language Support
+Language Support Matrix:
+┌──────────────┬─────────────┬──────────────┬─────────────┐
+│ Feature │ English │ Sinhala │ Tamil │
+├──────────────┼─────────────┼──────────────┼─────────────┤
+│ UI Interface │ ✓ │ ✓ │ ✓ │
+│ Reports │ ✓ │ ✓ │ ✓ │
+│ Invoices │ ✓ │ ✓ │ ✓ │
+│ Emails │ ✓ │ ✓ │ ✓ │
+│ Help/Docs │ ✓ │ ✓ │ ✓ │
+└──────────────┴─────────────┴──────────────┴─────────────┘
+4.2 Sri Lankan Tax Integration
+● VAT (Value Added Tax): Automated calculation based on current rates
+● NBT (Nation Building Tax): Integrated with invoice generation
+● Withholding Tax: Automatic calculation for supplier payments
+● Tax Reports: IRD (Inland Revenue Department) compliant formats
+4.3 Local Payment Gateway Integration
+Payment Gateway Support:
+┌─────────────────┬──────────────┬─────────────────┬────────
+──────┐
+│ Gateway │ Status │ Transaction │ Currency │
+├─────────────────┼──────────────┼─────────────────┼────────
+──────┤
+│ PayHere │ Integrated │ Online/Mobile │ LKR │
+│ Dialog eZ Cash │ Integrated │ Mobile │ LKR │
+│ FriMi │ Integrated │ Mobile │ LKR │
+│ Bank Transfers │ Integrated │ Online │ LKR │
+└─────────────────┴──────────────┴─────────────────┴────────
+──────┘
+4.4 Sri Lankan Banking Integration
+● Commercial Bank of Ceylon: Account reconciliation
+● People's Bank: Transaction import
+● Bank of Ceylon: Balance verification
+● Automated bank statement processing
+5. System Workflow Overview
+5.1 Typical Business Day Workflow
+Daily Business Operations Flow:
+1. User Login & Dashboard Review
+├── Check daily sales metrics
+├── Review low stock alerts
+├── Check pending orders
+└── Review payment notifications
+2. Order Processing
+├── Receive customer orders (manual/e-commerce)
+├── Check inventory availability
+├── Generate invoice with tax calculations
+├── Process payment (local gateways)
+└── Update stock levels automatically
+3. Inventory Management
+├── Receive supplier deliveries
+├── Update stock quantities
+├── Generate purchase orders for low stock
+└── Perform stock audits
+4. Financial Operations
+├── Record customer payments
+├── Process supplier payments
+├── Bank reconciliation
+└── Generate financial reports
+5. Customer Relationship Management
+├── Follow up on pending orders
+├── Handle customer inquiries
+├── Process support tickets
+└── Update customer information
+5.2 System Integration Flow
+Integration Architecture:
+External Systems → API Gateway → ERP Core → Database
+↓
+Internal Modules
+(Inventory, Sales,
+Accounting, CRM)
+↓
+Sri Lankan Services
+(Tax Calc, Payments,
+Banking, Language)
+6. Security Framework
+6.1 Security Layers
+● Authentication: Multi-factor authentication support
+● Authorization: Role-based access control (RBAC)
+● Data Encryption: Sensitive data encryption at rest and in transit
+● Session Security: Secure session management with timeout
+● Input Validation: SQL injection and XSS prevention
+● Audit Logging: Complete system activity tracking
+6.2 Data Privacy & Compliance
+● GDPR Considerations: Customer data protection features
+● Local Compliance: Sri Lankan data protection adherence
+● Backup & Recovery: Automated daily backups with point-in-time recovery
+● Access Logs: Complete user activity monitoring
+7. Performance & Scalability
+7.1 Performance Metrics
+Expected Performance Benchmarks:
+┌─────────────────────┬─────────────┬─────────────┬─────────
+────┐
+│ Metric │ Small │ Medium │ Large │
+│ │ (1-10 users)│ (11-50 users)│(51-200 users)│
+├─────────────────────┼─────────────┼─────────────┼─────────
+────┤
+│ Page Load Time │ < 2s │ < 3s │ < 5s │
+│ Report Generation │ < 10s │ < 30s │ < 60s │
+│ Concurrent Users │ 10 │ 50 │ 200 │
+│ Database Size │ < 1GB │ < 10GB │ < 100GB │
+└─────────────────────┴─────────────┴─────────────┴─────────
+────┘
+7.2 Scalability Options
+● Horizontal Scaling: Load balancing support
+● Database Optimization: Indexing and query optimization
+● Caching Strategy: Redis/Memcached integration ready
+● CDN Integration: Static asset delivery optimization
+8. Mobile Responsiveness
+8.1 Responsive Design
+● Mobile-First Approach: Bootstrap-based responsive framework
+● Touch-Friendly Interface: Large buttons and touch-optimized controls
+● Progressive Web App (PWA): Offline capability and app-like experience
+● Cross-Platform Compatibility: iOS, Android, Windows Mobile support
+9. API & Integration Capabilities
+9.1 RESTful API
+API Endpoints Overview:
+┌─────────────────┬─────────────┬───────────────────────────
+───┐
+│ Endpoint │ Method │ Description │
+├─────────────────┼─────────────┼───────────────────────────
+───┤
+│ /api/v1/auth │ POST │ User authentication │
+│ /api/v1/products│ GET/POST │ Product management │
+│ /api/v1/orders │ GET/POST │ Order management │
+│ /api/v1/customers│ GET/POST │ Customer management │
+│ /api/v1/reports │ GET │ Report generation │
+└─────────────────┴─────────────┴───────────────────────────
+───┘
+9.2 Third-Party Integration
+● E-commerce Platforms: Takas.lk, Kapruka, Shopify
+● Shipping Partners: DHL, FedEx, Sri Lankan postal service
+● Accounting Software: QuickBooks, Xero integration ready
+● Marketing Tools: MailChimp, SMS gateway integration
+10. Implementation Timeline
+10.1 Development Phases
+Project Timeline (Estimated):
+┌─────────────┬──────────────────────────┬────────────┬─────
+─────────┐
+│ Phase │ Description │ Duration │ Dependencies │
+├─────────────┼──────────────────────────┼────────────┼─────
+─────────┤
+│ Phase 1 │ Core Framework & Auth │ 4 weeks │ - │
+│ Phase 2 │ Inventory & Sales │ 6 weeks │ Phase 1 │
+│ Phase 3 │ Accounting & CRM │ 5 weeks │ Phase 2 │
+│ Phase 4 │ Reports & Analytics │ 3 weeks │ Phase 3 │
+│ Phase 5 │ Localization & Testing │ 4 weeks │ Phase 4 │
+│ Phase 6 │ Integration & Deployment │ 3 weeks │ Phase 5 │
+├─────────────┼──────────────────────────┼────────────┼─────
+─────────┤
+│ Total │ │ 25 weeks │ │
+└─────────────┴──────────────────────────┴────────────┴─────
+─────────┘
+11. Cost-Benefit Analysis
+11.1 Development Investment
+● Development Time: 25 weeks (6 months)
+● Team Size: 2-3 developers (1 senior, 1-2 junior)
+● Infrastructure: Cloud hosting, domain, SSL certificates
+11.2 Business Benefits
+● Operational Efficiency: 40-60% reduction in manual processes
+● Cost Savings: 30-50% reduction in administrative overhead
+● Revenue Growth: 20-30% increase through better customer management
+● Compliance: 100% Sri Lankan tax and regulatory compliance
+12. Support & Maintenance
+12.1 Post-Launch Support
+● Bug Fixes: 6 months warranty period
+● Feature Updates: Quarterly feature releases
+● Security Updates: Monthly security patches
+● User Training: Comprehensive training materials and sessions
+12.2 Documentation
+● User Manual: Complete user guide in 3 languages
+● Administrator Guide: System administration documentation
+● API Documentation: Complete API reference
+● Developer Guide: Code documentation and extension guide
+13. Conclusion
+The Sri Lankan ERP system represents a comprehensive, locally-optimized business
+management solution that addresses the unique needs of Sri Lankan online businesses. With its
+robust feature set, local integrations, multi-language support, and scalable architecture, the
+system provides a solid foundation for business growth and operational efficiency.
+The system's modular design ensures easy maintenance and future enhancements, while its
+compliance with local tax and regulatory requirements makes it an ideal choice for Sri Lankan
+businesses looking to streamline their operations and achieve sustainable growth.

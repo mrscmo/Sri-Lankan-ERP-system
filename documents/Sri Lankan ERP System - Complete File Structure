@@ -1,0 +1,214 @@
+Sri Lankan ERP System - Complete File
+Structure
+sri_lanka_erp/
+├── config/
+│ ├── database.php
+│ ├── config.php
+│ ├── constants.php
+│ └── session.php
+├── core/
+│ ├── Database.php
+│ ├── Model.php
+│ ├── Controller.php
+│ ├── View.php
+│ ├── Router.php
+│ ├── Auth.php
+│ ├── Validator.php
+│ └── Language.php
+├── controllers/
+│ ├── AuthController.php
+│ ├── DashboardController.php
+│ ├── InventoryController.php
+│ ├── SalesController.php
+│ ├── AccountingController.php
+│ ├── CrmController.php
+│ ├── ProcurementController.php
+│ ├── ReportController.php
+│ └── UserController.php
+├── models/
+│ ├── User.php
+│ ├── Product.php
+│ ├── Inventory.php
+│ ├── SalesOrder.php
+│ ├── Invoice.php
+│ ├── Customer.php
+│ ├── Supplier.php
+│ ├── Payment.php
+│ ├── PurchaseOrder.php
+│ └── Report.php
+├── views/
+│ ├── layouts/
+│ │ ├── header.php
+│ │ ├── footer.php
+│ │ ├── sidebar.php
+│ │ └── main.php
+│ ├── auth/
+│ │ ├── login.php
+│ │ ├── register.php
+│ │ └── forgot_password.php
+│ ├── dashboard/
+│ │ └── index.php
+│ ├── inventory/
+│ │ ├── index.php
+│ │ ├── add_product.php
+│ │ ├── edit_product.php
+│ │ ├── stock_management.php
+│ │ └── low_stock_alerts.php
+│ ├── sales/
+│ │ ├── index.php
+│ │ ├── create_order.php
+│ │ ├── view_order.php
+│ │ ├── edit_order.php
+│ │ └── order_history.php
+│ ├── accounting/
+│ │ ├── index.php
+│ │ ├── invoices.php
+│ │ ├── payments.php
+│ │ ├── tax_reports.php
+│ │ └── financial_reports.php
+│ ├── crm/
+│ │ ├── customers.php
+│ │ ├── add_customer.php
+│ │ ├── customer_profile.php
+│ │ └── support_tickets.php
+│ ├── procurement/
+│ │ ├── suppliers.php
+│ │ ├── purchase_orders.php
+│ │ ├── add_supplier.php
+│ │ └── receive_goods.php
+│ ├── reports/
+│ │ ├── sales_reports.php
+│ │ ├── inventory_reports.php
+│ │ ├── financial_reports.php
+│ │ └── analytics.php
+│ └── users/
+│ ├── profile.php
+│ ├── settings.php
+│ └── manage_users.php
+├── public/
+│ ├── index.php
+│ ├── css/
+│ │ ├── bootstrap.min.css
+│ │ ├── style.css
+│ │ ├── dashboard.css
+│ │ ├── forms.css
+│ │ └── responsive.css
+│ ├── js/
+│ │ ├── jquery-3.6.0.min.js
+│ │ ├── bootstrap.min.js
+│ │ ├── main.js
+│ │ ├── dashboard.js
+│ │ ├── forms.js
+│ │ ├── inventory.js
+│ │ ├── sales.js
+│ │ └── reports.js
+│ ├── images/
+│ │ ├── logo.png
+│ │ ├── icons/
+│ │ └── products/
+│ └── uploads/
+│ ├── products/
+│ └── documents/
+├── languages/
+│ ├── en/
+│ │ ├── common.php
+│ │ ├── dashboard.php
+│ │ ├── inventory.php
+│ │ ├── sales.php
+│ │ ├── accounting.php
+│ │ └── errors.php
+│ ├── si/
+│ │ ├── common.php
+│ │ ├── dashboard.php
+│ │ ├── inventory.php
+│ │ ├── sales.php
+│ │ ├── accounting.php
+│ │ └── errors.php
+│ └── ta/
+│ ├── common.php
+│ ├── dashboard.php
+│ ├── inventory.php
+│ ├── sales.php
+│ ├── accounting.php
+│ └── errors.php
+├── database/
+│ ├── migrations/
+│ │ ├── 001_create_users_table.sql
+│ │ ├── 002_create_products_table.sql
+│ │ ├── 003_create_inventory_table.sql
+│ │ ├── 004_create_customers_table.sql
+│ │ ├── 005_create_suppliers_table.sql
+│ │ ├── 006_create_sales_orders_table.sql
+│ │ ├── 007_create_invoices_table.sql
+│ │ ├── 008_create_payments_table.sql
+│ │ ├── 009_create_purchase_orders_table.sql
+│ │ ├── 010_create_audit_logs_table.sql
+│ │ └── 011_create_system_settings_table.sql
+│ ├── seeds/
+│ │ ├── users_seeder.sql
+│ │ ├── products_seeder.sql
+│ │ └── settings_seeder.sql
+│ └── backup/
+├── includes/
+│ ├── functions.php
+│ ├── helpers.php
+│ ├── permissions.php
+│ └── tax_calculations.php
+├── integrations/
+│ ├── payment_gateways/
+│ │ ├── PayHere.php
+│ │ ├── DialogEzCash.php
+│ │ └── FriMi.php
+│ ├── banks/
+│ │ ├── ComBank.php
+│ │ ├── PeoplesBank.php
+│ │ └── BOC.php
+│ └── ecommerce/
+│ ├── Takas.php
+│ └── Kapruka.php
+├── api/
+│ ├── v1/
+│ │ ├── auth.php
+│ │ ├── products.php
+│ │ ├── orders.php
+│ │ ├── customers.php
+│ │ └── reports.php
+│ └── endpoints/
+├── logs/
+│ ├── error.log
+│ ├── access.log
+│ └── system.log
+├── vendor/
+├── tests/
+│ ├── unit/
+│ ├── integration/
+│ └── functional/
+├── docs/
+│ ├── api_documentation.md
+│ ├── user_manual.md
+│ └── installation_guide.md
+├── .htaccess
+├── .gitignore
+├── composer.json
+├── README.md
+├── LICENSE
+└── install.php
+Key Directory Explanations:
+Core Directories:
+● config/: Database connections, system configurations
+● core/: Core framework classes (MVC pattern)
+● controllers/: Business logic handlers
+● models/: Database interaction classes
+● views/: HTML templates and UI components
+● public/: Web-accessible files (CSS, JS, images)
+Localization:
+● languages/: Multi-language support (English, Sinhala, Tamil)
+Database:
+● database/: SQL migrations, seeds, and backups
+Integrations:
+● integrations/: Sri Lankan payment gateways and bank integrations
+Additional:
+● api/: RESTful API endpoints
+● logs/: System and error logs
+● tests/: Unit and integration tests
+● docs/: Documentation files

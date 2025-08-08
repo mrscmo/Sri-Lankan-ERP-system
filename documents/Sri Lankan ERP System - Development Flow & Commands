@@ -1,0 +1,266 @@
+Sri Lankan ERP System - Development
+Flow & Commands
+Phase 1: Project Setup & Environment
+1.1 Initialize Project Structure
+● # Create main project directory
+● mkdir sri_lanka_erp
+● cd sri_lanka_erp
+●
+● # Create all directories at once
+● mkdir -p config core controllers models
+views/{layouts,auth,dashboard,inventory,sales,accounting,crm,procurement,reports,user
+s} public/{css,js,images/{icons,products},uploads/{products,documents}}
+languages/{en,si,ta} database/{migrations,seeds,backup} includes
+integrations/{payment_gateways,banks,ecommerce} api/{v1,endpoints} logs vendor
+tests/{unit,integration,functional} docs
+●
+● # Create initial files
+● touch .htaccess .gitignore composer.json README.md LICENSE install.php
+1.2 Setup Version Control
+● git init
+● git add .
+● git commit -m "Initial project structure"
+1.3 Setup Composer (Optional - for dependencies)
+● composer init
+● # Follow prompts or create composer.json manually
+Phase 2: Core Framework Development
+2.1 Database Configuration (Start Here)
+Files to create in order:
+1. config/database.php - Database connection settings
+2. config/config.php - General system configuration
+3. config/constants.php - System constants
+4. config/session.php - Session management
+2.2 Core Framework Classes
+Files to create in order:
+1. core/Database.php - Database connection class
+2. core/Model.php - Base model class
+3. core/Controller.php - Base controller class
+4. core/View.php - View rendering class
+5. core/Router.php - URL routing class
+6. core/Auth.php - Authentication class
+7. core/Validator.php - Input validation class
+8. core/Language.php - Multi-language support class
+2.3 Helper Functions
+Files to create in order:
+1. includes/functions.php - General utility functions
+2. includes/helpers.php - View helper functions
+3. includes/permissions.php - User permission functions
+4. includes/tax_calculations.php - Sri Lankan tax calculations
+Phase 3: Database Design & Migration
+3.1 Database Migrations (Create in order)
+● # Create database first in MySQL
+● mysql -u root -p
+● CREATE DATABASE sri_lanka_erp;
+Migration files to create:
+1. database/migrations/001_create_users_table.sql
+2. database/migrations/002_create_products_table.sql
+3. database/migrations/003_create_inventory_table.sql
+4. database/migrations/004_create_customers_table.sql
+5. database/migrations/005_create_suppliers_table.sql
+6. database/migrations/006_create_sales_orders_table.sql
+7. database/migrations/007_create_invoices_table.sql
+8. database/migrations/008_create_payments_table.sql
+9. database/migrations/009_create_purchase_orders_table.sql
+10. database/migrations/010_create_audit_logs_table.sql
+11. database/migrations/011_create_system_settings_table.sql
+3.2 Execute Migrations
+● # Run each migration file
+● mysql -u root -p sri_lanka_erp < database/migrations/001_create_users_table.sql
+● mysql -u root -p sri_lanka_erp < database/migrations/002_create_products_table.sql
+● # Continue for all migration files...
+3.3 Seed Data
+Files to create:
+1. database/seeds/users_seeder.sql - Default admin user
+2. database/seeds/products_seeder.sql - Sample products
+3. database/seeds/settings_seeder.sql - System settings
+Phase 4: Authentication System
+4.1 Model Development
+Files to create in order:
+1. models/User.php - User model
+4.2 Controller Development
+Files to create in order:
+1. controllers/AuthController.php - Authentication logic
+4.3 View Development
+Files to create in order:
+1. views/layouts/header.php - HTML header
+2. views/layouts/footer.php - HTML footer
+3. views/layouts/sidebar.php - Navigation sidebar
+4. views/layouts/main.php - Main layout template
+5. views/auth/login.php - Login form
+6. views/auth/register.php - Registration form
+7. views/auth/forgot_password.php - Password reset
+4.4 Frontend Assets
+Files to create:
+1. public/css/bootstrap.min.css - Download Bootstrap CSS
+2. public/css/style.css - Custom styles
+3. public/js/jquery-3.6.0.min.js - Download jQuery
+4. public/js/bootstrap.min.js - Download Bootstrap JS
+5. public/js/main.js - Custom JavaScript
+Phase 5: Main Application Entry Point
+5.1 Create Entry Point
+Files to create:
+1. public/index.php - Main application entry point
+2. .htaccess - URL rewriting rules
+Phase 6: Dashboard Module
+6.1 Dashboard Development
+Files to create in order:
+1. controllers/DashboardController.php
+2. views/dashboard/index.php
+3. public/css/dashboard.css
+4. public/js/dashboard.js
+Phase 7: Inventory Management Module
+7.1 Inventory Development
+Files to create in order:
+1. models/Product.php
+2. models/Inventory.php
+3. controllers/InventoryController.php
+4. views/inventory/index.php
+5. views/inventory/add_product.php
+6. views/inventory/edit_product.php
+7. views/inventory/stock_management.php
+8. views/inventory/low_stock_alerts.php
+9. public/js/inventory.js
+Phase 8: Sales Management Module
+8.1 Sales Development
+Files to create in order:
+1. models/Customer.php
+2. models/SalesOrder.php
+3. models/Invoice.php
+4. controllers/SalesController.php
+5. views/sales/index.php
+6. views/sales/create_order.php
+7. views/sales/view_order.php
+8. views/sales/edit_order.php
+9. views/sales/order_history.php
+10. public/js/sales.js
+Phase 9: Customer Relationship Management (CRM)
+9.1 CRM Development
+Files to create in order:
+1. controllers/CrmController.php
+2. views/crm/customers.php
+3. views/crm/add_customer.php
+4. views/crm/customer_profile.php
+5. views/crm/support_tickets.php
+Phase 10: Accounting & Finance Module
+10.1 Accounting Development
+Files to create in order:
+1. models/Payment.php
+2. controllers/AccountingController.php
+3. views/accounting/index.php
+4. views/accounting/invoices.php
+5. views/accounting/payments.php
+6. views/accounting/tax_reports.php
+7. views/accounting/financial_reports.php
+Phase 11: Procurement Module
+11.1 Procurement Development
+Files to create in order:
+1. models/Supplier.php
+2. models/PurchaseOrder.php
+3. controllers/ProcurementController.php
+4. views/procurement/suppliers.php
+5. views/procurement/purchase_orders.php
+6. views/procurement/add_supplier.php
+7. views/procurement/receive_goods.php
+Phase 12: Reports & Analytics
+12.1 Reports Development
+Files to create in order:
+1. models/Report.php
+2. controllers/ReportController.php
+3. views/reports/sales_reports.php
+4. views/reports/inventory_reports.php
+5. views/reports/financial_reports.php
+6. views/reports/analytics.php
+7. public/js/reports.js
+Phase 13: User Management
+13.1 User Management
+Files to create in order:
+1. controllers/UserController.php
+2. views/users/profile.php
+3. views/users/settings.php
+4. views/users/manage_users.php
+Phase 14: Multi-Language Support
+14.1 Language Files
+Create language files for each module:
+1. languages/en/common.php (English)
+2. languages/si/common.php (Sinhala)
+3. languages/ta/common.php (Tamil)
+4. Repeat for all modules: dashboard, inventory, sales, accounting, etc.
+Phase 15: Sri Lankan Integrations
+15.1 Payment Gateway Integration
+Files to create:
+1. integrations/payment_gateways/PayHere.php
+2. integrations/payment_gateways/DialogEzCash.php
+3. integrations/payment_gateways/FriMi.php
+15.2 Bank Integration
+Files to create:
+1. integrations/banks/ComBank.php
+2. integrations/banks/PeoplesBank.php
+3. integrations/banks/BOC.php
+15.3 E-commerce Platform Integration
+Files to create:
+1. integrations/ecommerce/Takas.php
+2. integrations/ecommerce/Kapruka.php
+Phase 16: API Development
+16.1 RESTful API
+Files to create:
+1. api/v1/auth.php
+2. api/v1/products.php
+3. api/v1/orders.php
+4. api/v1/customers.php
+5. api/v1/reports.php
+Phase 17: Testing & Documentation
+17.1 Testing
+Create test files:
+1. Unit tests in tests/unit/
+2. Integration tests in tests/integration/
+3. Functional tests in tests/functional/
+17.2 Documentation
+Files to create:
+1. docs/api_documentation.md
+2. docs/user_manual.md
+3. docs/installation_guide.md
+4. README.md - Project overview
+Phase 18: Deployment Preparation
+18.1 Production Setup
+Files to create:
+1. install.php - Installation script
+2. .htaccess - Production URL rewriting
+3. public/css/forms.css - Form styling
+4. public/css/responsive.css - Mobile responsiveness
+Development Commands Summary
+● # 1. Setup project structure
+● mkdir sri_lanka_erp && cd sri_lanka_erp
+● mkdir -p [all directories as listed above]
+●
+● # 2. Initialize git
+● git init
+●
+● # 3. Setup database
+● mysql -u root -p
+● CREATE DATABASE sri_lanka_erp;
+●
+● # 4. Run migrations
+● mysql -u root -p sri_lanka_erp < database/migrations/[file].sql
+●
+● # 5. Setup web server (Apache/Nginx pointing to public/ directory)
+● # Configure virtual host to point to /path/to/sri_lanka_erp/public/
+●
+● # 6. Install dependencies (if using Composer)
+● composer install
+●
+● # 7. Set permissions
+● chmod -R 755 public/uploads/
+● chmod -R 755 logs/
+Development Order Summary:
+1. Setup & Configuration (Phase 1-2)
+2. Database Design (Phase 3)
+3. Authentication (Phase 4)
+4. Core Application (Phase 5-6)
+5. Business Modules (Phase 7-13)
+6. Localization (Phase 14)
+7. Integrations (Phase 15)
+8. API & Testing (Phase 16-17)
+9. Deployment (Phase 18)
+Follow this order to ensure dependencies are properly handled and the system builds
+incrementally.
+●
